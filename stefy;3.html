@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carta by kari</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec;
+        }
+
+        .screen {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        .password-screen {
+            flex-direction: column;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 70px);
+            /* Un poco más ancho */
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .key {
+            background-color: #f8bbd0;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .key:hover {
+            background-color: #f5b7cc;
+        }
+
+        /* Estilo para el botón vacío o de borrado */
+        .key.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .input-display {
+            font-size: 24px;
+            margin-top: 20px;
+            letter-spacing: 8px;
+            font-weight: bold;
+            color: #ad1457;
+        }
+
+        .notepad {
+            background-color: #fff0f6;
+            border: 3px solid #f8bbd0;
+            padding: 25px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 500px;
+            text-align: left;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            line-height: 1.6;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .notepad h3 {
+            margin-top: 0;
+            color: #ad1457;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="passwordScreen" class="screen password-screen active">
+        <h2>Introduce la contraseña</h2>
+        <div class="input-display" id="inputDisplay">••••</div>
+        <div class="keypad">
+            <button class="key" onclick="enterDigit('1')">1</button>
+            <button class="key" onclick="enterDigit('2')">2</button>
+            <button class="key" onclick="enterDigit('3')">3</button>
+            <button class="key" onclick="enterDigit('4')">4</button>
+            <button class="key" onclick="enterDigit('5')">5</button>
+            <button class="key" onclick="enterDigit('6')">6</button>
+            <button class="key" onclick="enterDigit('7')">7</button>
+            <button class="key" onclick="enterDigit('8')">8</button>
+            <button class="key" onclick="enterDigit('9')">9</button>
+            <div class="key empty"></div>
+            <button class="key" onclick="enterDigit('0')">0</button>
+            <div class="key empty"></div>
+        </div>
+    </div>
+
+    <div id="notepadScreen" class="screen">
+        <div class="notepad">
+            <h3>16 de Abril</h3>
+            <h4>Mi Querida Stefy</h4>
+            <p>
+                Quiero desearte un feliz cumpleaños en este día, espero que te guste este regalo stefy :3
+                Quiero que seas muy feliz en el día de tu cumpleaños porque lo mereces y porque debe ser inolvidable.
+            </p>
+            <p>
+                Mereces todo el amor del mundo, eres de las mejores personas que he conocido. El día 16 de abril solo me
+                recuerda a ti y es uno de mis días y meses favoritos.
+            </p>
+            <p>
+                Cada que se acercaba abril ya tenía pensado qué te iba a dar, con esto quiero decir que eres de las
+                personas más importantes para mí. Te pienso todos los días y en este tu día especial quiero recordarte
+                lo mucho que te amo y te aprecio.
+            </p>
+            <p>
+                Gracias por cumplir años y por permitirme estar a tu lado. Te amo con todo mi corazón. ♡
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = '0416';
+        let input = '';
+
+        function enterDigit(digit) {
+            if (input.length < 4) {
+                input += digit;
+            }
+
+            const display = document.getElementById('inputDisplay');
+            display.textContent = input.padEnd(4, '•');
+
+            // Esperar un poquito antes de validar para que el usuario vea el último dígito
+            if (input.length === 4) {
+                setTimeout(() => {
+                    if (input === correctPassword) {
+                        document.getElementById('passwordScreen').classList.remove('active');
+                        document.getElementById('notepadScreen').classList.add('active');
+                    } else {
+                        alert('Contraseña incorrecta, intenta de nuevo');
+                        input = '';
+                        display.textContent = '••••';
+                    }
+                }, 200);
+            }
+        }
+    </script>
+</body>
+
+</html>
